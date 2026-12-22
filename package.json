@@ -1,0 +1,9 @@
+{
+  "name": "afterhours-demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": { "test": "TZ=UTC node --test" }
+}

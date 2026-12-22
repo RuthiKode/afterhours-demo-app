@@ -1,0 +1,62 @@
+{
+  "targets": [
+    {
+      "module": "./billing.ts", "export": "saveDueDate", "kind": "calendar-date",
+      "cases": [
+        { "args": [2025, 1, 1], "expected": "2025-01-01" },
+        { "args": [2024, 2, 29], "expected": "2024-02-29" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "dueDay", "kind": "calendar-date",
+      "cases": [
+        { "args": ["2025-03-01"], "expected": 1 },
+        { "args": ["2025-06-15"], "expected": 15 }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "monthlyDueDate", "kind": "calendar-date",
+      "cases": [
+        { "args": [2024, 2, 31], "expected": "2024-02-29" },
+        { "args": [2025, 2, 31], "expected": "2025-02-28" },
+        { "args": [2025, 3, 31], "expected": "2025-03-31" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "annualExpiry", "kind": "calendar-date",
+      "cases": [
+        { "args": ["2024-02-29"], "expected": "2025-02-28" },
+        { "args": ["2023-03-01"], "expected": "2024-03-01" },
+        { "args": ["2025-09-10"], "expected": "2026-09-10" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "importPaymentTime", "kind": "instant",
+      "cases": [
+        { "args": ["2025-01-01T00:15:00"], "expected": "2025-01-01T00:15:00.000Z" },
+        { "args": ["2025-07-15T18:30:45.123"], "expected": "2025-07-15T18:30:45.123Z" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "nextReminder", "kind": "local-time",
+      "cases": [
+        { "args": ["2025-03-08T09:00"], "expected": "2025-03-09T09:00" },
+        { "args": ["2025-11-01T09:00"], "expected": "2025-11-02T09:00" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "normalizeTransaction", "kind": "instant", "status": "correct",
+      "cases": [
+        { "args": ["2025-01-01T00:15:00+05:30"], "expected": "2024-12-31T18:45:00.000Z" },
+        { "args": ["2025-06-30T23:30:00-04:00"], "expected": "2025-07-01T03:30:00.000Z" }
+      ]
+    },
+    {
+      "module": "./billing.ts", "export": "paymentBusinessDate", "kind": "calendar-date", "status": "needs-human",
+      "cases": [
+        { "args": ["2025-06-15T12:00:00-04:00"], "expected": "2025-06-15" },
+        { "args": ["2025-06-30T23:30:00-04:00"], "expected": "2025-07-01", "alternative": "2025-06-30" }
+      ]
+    }
+  ]
+}
