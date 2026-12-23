@@ -1,4 +1,5 @@
 {
+  "gate": { "githubRepo": "RuthiKode/afterhours-demo-app", "baseBranch": "main", "sonarProject": "RuthiKode_afterhours-demo-app" },
   "targets": [
     {
       "module": "./billing.ts", "export": "saveDueDate", "kind": "calendar-date",
