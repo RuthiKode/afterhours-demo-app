@@ -36,7 +36,8 @@ export function importPaymentTime(timestamp: string): string {
 
 // Repeat tomorrow at the same wall-clock time in the scheduler's zone.
 export function nextReminder(localTime: string): string {
-  const next = new Date(Date.parse(localTime) + 86_400_000);
+  const next = new Date(localTime);
+  next.setDate(next.getDate() + 1);
   return `${localDate(next)}T${next.toTimeString().slice(0, 5)}`;
 }
 
