@@ -16,7 +16,7 @@ export function dueDay(dueDate: string): number {
 
 // Short months bill on their last day, without changing the plan's usual day.
 export function monthlyDueDate(year: number, month: number, billingDay: number): string {
-  const lastDay = new Date(Date.UTC(year, month, 0)).getDate();
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
   return localDate(new Date(year, month - 1, Math.min(billingDay, lastDay)));
 }
 
