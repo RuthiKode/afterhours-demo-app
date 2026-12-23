@@ -11,7 +11,7 @@ export function saveDueDate(year: number, month: number, day: number): string {
 
 // Day of the month to highlight on the billing calendar.
 export function dueDay(dueDate: string): number {
-  return new Date(dueDate).getDate();
+  return new Date(dueDate).getUTCDate();
 }
 
 // Short months bill on their last day, without changing the plan's usual day.
