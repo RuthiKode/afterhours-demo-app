@@ -23,9 +23,9 @@ export function monthlyDueDate(year: number, month: number, billingDay: number):
 // Anniversary in the following year; Feb 29 renews on Feb 28 in common years.
 export function annualExpiry(start: string): string {
   const date = new Date(start);
-  const month = date.getMonth();
-  date.setFullYear(date.getFullYear() + 1);
-  if (date.getMonth() !== month) date.setDate(0);
+  const month = date.getUTCMonth();
+  date.setUTCFullYear(date.getUTCFullYear() + 1);
+  if (date.getUTCMonth() !== month) date.setUTCDate(0);
   return date.toISOString().slice(0, 10);
 }
 
